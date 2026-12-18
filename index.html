@@ -99,6 +99,20 @@ a{color:inherit} button{font:inherit;color:inherit}
 .msg::after{content:"agora";position:absolute;right:12px;bottom:7px;font:400 .72rem/1 var(--sans);color:#8C6D52}
 .recado .bt{width:100%;margin-top:18px;background:var(--bronze-claro);color:var(--tinta)} .recado .bt:hover{background:#E6C6A3}
 .recado .obs{font-size:.86rem;color:#AEB5C2;margin-top:10px;text-align:center}
+/* Seção de seleção escura, no tom da abertura */
+.queixa{background:#141B27;color:#fff;border-top:1px solid #26324A}
+.queixa h2{color:#fff} .queixa .sub{color:#AEB5C2}
+.queixa .grupo h3{color:#C9CFDA;border-bottom-color:#34405A}
+.queixa .op{border-bottom-color:#26324A} .queixa .op small{color:#99A1B0}
+.queixa .mini .pele{fill:#222C3E} .queixa .mini .d{stroke:#6E7890} .queixa .mini .p{fill:#6E7890}
+.queixa .mini .b{fill:#222C3E;stroke:#8A93A8} .queixa .mini .aro,.queixa .mini .marca{stroke:#4A5570}
+.queixa .op:hover .aro{stroke:var(--bronze-claro)}
+.queixa .op input:checked~.mini .pele{fill:#EED6C2} .queixa .op input:checked~.mini .d{stroke:#4A2F1D} .queixa .op input:checked~.mini .p{fill:#4A2F1D}
+.queixa .op input:checked~.mini .b{fill:#fff;stroke:#B89A84}
+.queixa .op input:checked~.mini .aro,.queixa .op input:checked~.mini .marca{stroke:var(--bronze-claro)}
+.queixa .mini i{box-shadow:0 0 0 2px #141B27}
+.queixa .recado{background:var(--tinta-2);box-shadow:0 0 0 1px #34405A}
+.queixa .recado .chat-topo{border-bottom-color:#3A4763}
 
 /* Como funciona */
 .passos{padding-block:62px}
