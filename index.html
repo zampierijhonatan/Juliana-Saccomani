@@ -90,12 +90,15 @@ a{color:inherit} button{font:inherit;color:inherit}
 .mini i::after{content:"";position:absolute;left:6px;top:5px;width:7px;height:4px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .op input:checked~.mini i{transform:scale(1)}
 .op:has(input:focus-visible) .mini{outline:3px solid var(--bronze);outline-offset:3px;border-radius:50%}
-.recado{position:relative;align-self:start}
-.recado p.rot{font-size:.96rem}
-.msg{margin-top:10px;background:#fff;border-radius:18px 18px 18px 0;padding:18px 20px 20px;white-space:pre-line;font:400 1.15rem/1.5 var(--serif);overflow-wrap:anywhere}
-.msg::after{content:"";position:absolute;margin-top:20px;left:0;width:18px;height:14px;background:#fff;clip-path:path("M0 0H18C8 2 2 7 0 14Z")}
-.recado .bt{width:100%;margin-top:32px}
-.recado .obs{font-size:.9rem;color:var(--cinza);margin-top:10px;text-align:center}
+.recado{position:relative;align-self:start;background:var(--tinta);color:#fff;border-radius:22px;padding:18px 18px 20px}
+.recado .chat-topo{display:flex;align-items:center;gap:12px;padding:2px 2px 16px;border-bottom:1px solid #34405A}
+.recado .chat-topo span{width:42px;height:42px;border-radius:50%;background:var(--bronze-claro);color:var(--tinta);display:grid;place-items:center;font:500 1rem/1 var(--serif);flex:none}
+.recado .chat-topo b{display:block;font:500 1.1rem/1.2 var(--serif)} .recado .chat-topo small{color:#AEB5C2;font-size:.85rem}
+.recado .conversa{padding:22px 4px 6px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.msg{position:relative;align-self:flex-end;max-width:92%;background:#F3E3D3;color:var(--tinta);border-radius:16px 16px 4px 16px;padding:14px 16px 26px;white-space:pre-line;font:400 1.08rem/1.5 var(--serif);overflow-wrap:anywhere}
+.msg::after{content:"agora";position:absolute;right:12px;bottom:7px;font:400 .72rem/1 var(--sans);color:#8C6D52}
+.recado .bt{width:100%;margin-top:18px;background:var(--bronze-claro);color:var(--tinta)} .recado .bt:hover{background:#E6C6A3}
+.recado .obs{font-size:.86rem;color:#AEB5C2;margin-top:10px;text-align:center}
 
 /* Como funciona */
 .passos{padding-block:62px}
@@ -109,7 +112,10 @@ a{color:inherit} button{font:inherit;color:inherit}
 .ela{background:var(--tinta);color:#fff;padding-block:62px}
 .ela .faixa{display:grid;gap:30px}
 .foto{aspect-ratio:5/6;width:min(100%,300px);margin-inline:auto;border-radius:200px 200px 6px 6px;background:var(--tinta-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 24px;color:#AEB5C2;font-size:.92rem;text-align:center}
-.foto .lente{width:74%;flex:none;order:0;min-height:0;max-height:none;align-self:center}
+.foto{position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #34405A}
+.foto b{font:400 clamp(5rem,22vw,7.5rem)/1 var(--serif);color:var(--bronze-claro);letter-spacing:-.04em}
+.foto i{font-style:normal;font-size:.95rem;color:#C9CFDA;max-width:14em;line-height:1.45}
+.foto::after{content:"";position:absolute;inset:14px 14px 0;border:1px solid rgba(217,180,142,.35);border-bottom:0;border-radius:190px 190px 0 0;pointer-events:none}
 .ela p{color:#C9CFDA;max-width:34em;margin-top:14px}
 .ela dl{margin-top:24px}
 .ela dl div{padding:13px 0;border-top:1px solid #34405A}
@@ -153,9 +159,9 @@ footer p{max-width:48em}
   .lente{width:min(100%,540px,calc(100svh - 180px));max-height:none;flex:none;order:0;justify-self:end;align-self:center}
   .abre .acoes .bt{flex:none;padding-inline:22px}
   .abre .faixa{gap:34px}
-  .mesa{grid-template-columns:1.2fr 1fr;gap:64px} .recado{position:sticky;top:96px}
+  .mesa{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px} .recado{position:sticky;top:96px;padding:22px 24px 24px}
   .passos ol{grid-template-columns:repeat(3,1fr);gap:40px}
-  .ela .faixa>div{max-width:720px}
+  .ela .faixa{grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
   .servicos li{grid-template-columns:1fr 1.4fr;gap:40px;align-items:baseline}
   .vozes ul{grid-template-columns:repeat(3,1fr);gap:44px}
   .visita .faixa{grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
@@ -192,8 +198,9 @@ footer p{max-width:48em}
   <div class="mesa">
     <div id="opcoes"></div>
     <div class="recado" id="recado">
-      <p class="rot">Sua mensagem para a Juliana</p>
-      <p class="msg" id="msg" aria-live="polite"></p>
+      <div class="chat-topo"><span>JS</span><div><b>Juliana Saccomani</b><small>Sua mensagem no WhatsApp</small></div></div>
+      <div class="conversa">
+      <p class="msg" id="msg" aria-live="polite"></p></div>
       <a class="bt bt-tinta" id="enviar" href="https://wa.me/5519997553095" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7s1.9 2.9 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.3-.2-.5-.3Z"/></svg>Enviar no WhatsApp</a>
       <p class="obs">Você ainda pode mudar o texto antes de enviar.</p>
     </div>
@@ -211,6 +218,7 @@ footer p{max-width:48em}
 </div></section>
 
 <section class="ela" id="juliana"><div class="faixa">
+  <div class="foto" aria-hidden="true"><b>JS</b><i>Perfil Instituto de Beleza</i></div>
   <div>
     <h2>Juliana Saccomani</h2>
     <p>Cabeleireira e terapeuta capilar. Transforma cabelos com saúde e beleza, e segue estudando o assunto em cursos e congressos de tricologia.</p>
