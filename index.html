@@ -49,7 +49,8 @@ a{color:inherit} button{font:inherit;color:inherit}
 .abre .acoes .bt{flex:1 1 0;padding-inline:14px;white-space:nowrap}
 @media (max-height:620px) and (max-width:859px){.abre .lente{width:84px}.abre .faixa{gap:16px;padding-top:18px}}
 .abre .nota{margin-top:16px;font-size:.95rem;color:#AEB5C2} .abre .nota b{color:var(--bronze-claro);font-weight:600}
-.lente{width:clamp(84px,100svh - 600px,230px);flex:none;order:-1;align-self:flex-start}
+.lente{width:clamp(84px,100svh - 600px,230px);flex:none;order:-1;align-self:center}
+@media (max-width:859px){.abre .faixa{text-align:center;align-items:center} .abre h1,.abre p{margin-inline:auto} .abre .acoes{justify-content:center;width:100%}}
 .lente .f1{stroke:#5B3B25} .lente .f2{stroke:#8A5F3D} .lente .f3{stroke:#3A2616}
 .lente .aro{fill:none;stroke:var(--bronze-claro);stroke-width:2}
 .lente .marcas line{stroke:var(--bronze-claro);stroke-width:1.4}
@@ -67,13 +68,28 @@ a{color:inherit} button{font:inherit;color:inherit}
 .mesa>*{min-width:0}
 .grupo+.grupo{margin-top:26px}
 .grupo h3{font:600 .95rem/1.3 var(--sans);color:var(--cinza);padding-bottom:8px;border-bottom:1px solid #C3C9D2}
-.op{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--linha);cursor:pointer}
+.op{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .op input{position:absolute;opacity:0;pointer-events:none}
 .op b{display:block;font:400 1.3rem/1.2 var(--serif)} .op small{display:block;color:var(--cinza);font-size:.95rem;line-height:1.4;margin-top:3px}
-.bola{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8C93A1;margin-top:2px;position:relative;transition:box-shadow .15s ease}
-.op:hover .bola{box-shadow:inset 0 0 0 1.5px var(--tinta)}
-.op input:checked~.bola{box-shadow:inset 0 0 0 1.5px var(--tinta),inset 0 0 0 6px var(--nevoa),inset 0 0 0 13px var(--tinta)}
-.op:has(input:focus-visible) .bola{outline:3px solid var(--bronze);outline-offset:2px}
+.mini{position:relative;width:54px;height:54px}
+.mini svg{width:54px;height:54px;display:block;overflow:visible}
+.mini .pele{fill:#E4E6EA;transition:fill .25s ease}
+.mini .d{fill:none;stroke:#9AA0AC;stroke-width:2;stroke-linecap:round;transition:stroke .25s ease}
+.mini .p{fill:#9AA0AC;transition:fill .25s ease}
+.mini .b{fill:#fff;stroke:#9AA0AC;stroke-width:1;transition:stroke .25s ease}
+.mini .aro{fill:none;stroke:#AEB4BF;stroke-width:1.5;transition:stroke .25s ease,stroke-width .25s ease}
+.mini .marca{fill:none;stroke:#AEB4BF;stroke-width:1.2;stroke-dasharray:1.2 4.1;transition:stroke .25s ease}
+.op:hover .aro{stroke:var(--tinta)}
+.op input:checked~.mini .pele{fill:#EED6C2}
+.op input:checked~.mini .d{stroke:#4A2F1D}
+.op input:checked~.mini .p{fill:#4A2F1D}
+.op input:checked~.mini .b{stroke:#B89A84}
+.op input:checked~.mini .aro{stroke:var(--bronze);stroke-width:2.5}
+.op input:checked~.mini .marca{stroke:var(--bronze)}
+.mini i{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--nevoa);transform:scale(0);transition:transform .2s ease}
+.mini i::after{content:"";position:absolute;left:6px;top:5px;width:7px;height:4px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.op input:checked~.mini i{transform:scale(1)}
+.op:has(input:focus-visible) .mini{outline:3px solid var(--bronze);outline-offset:3px;border-radius:50%}
 .recado{position:relative;align-self:start}
 .recado p.rot{font-size:.96rem}
 .msg{margin-top:10px;background:#fff;border-radius:18px 18px 18px 0;padding:18px 20px 20px;white-space:pre-line;font:400 1.15rem/1.5 var(--serif);overflow-wrap:anywhere}
@@ -256,6 +272,21 @@ var OPCOES = [
     ["Alisamento", ""]] }
 ];
 /* Domingo = 0. [abre, fecha] em horas */
+/* Desenho da mini-lente de cada opção (coordenadas de 0 a 54) */
+var DESENHOS = {
+  "Queda de cabelo": '<path class="d" d="M17 6V40M27 4V34M37 6V38"/><path class="d" d="M12 46L30 41M28 49L44 43"/>',
+  "Cabelo afinando ou falhas": '<path class="d" style="stroke-width:3.2" d="M14 5V49"/><path class="d" style="stroke-width:2" d="M24 5V49"/><path class="d" style="stroke-width:1.1" d="M32 5V49"/><path class="d" style="stroke-width:.7" d="M40 9V45"/>',
+  "Oleosidade": '<path class="d" d="M16 5V49M27 5V49M38 5V49"/><circle class="b" cx="21" cy="20" r="3.4"/><circle class="b" cx="33" cy="33" r="4"/><circle class="b" cx="22" cy="40" r="2.6"/>',
+  "Caspa ou coceira": '<path class="d" d="M16 5V49M27 5V49M38 5V49"/><path class="b" d="M20 16l4-1 1 3-4 1z"/><path class="b" d="M31 26l5 0 0 3-5 1z"/><path class="b" d="M19 36l3-1 2 3-4 0z"/><path class="b" d="M33 41l3 0 0 2-3 1z"/>',
+  "Fios secos e quebradiços": '<path class="d" d="M17 5V36M17 36L13 46M17 36L20 47M29 5V38M29 38L26 48M29 38L33 47M40 5V34M40 34L37 43M40 34L44 42"/>',
+  "Corte": '<path class="d" d="M15 5V33M23 5V33M31 5V33M39 5V33"/><path class="d" style="stroke-dasharray:2 3;stroke-width:1.4" d="M8 38H46"/>',
+  "Alisamento": '<path class="d" d="M15 5C9 12 21 16 15 23V49M27 5C21 12 33 16 27 23V49M39 5C33 12 45 16 39 23V49"/>'
+};
+function mini(nome) {
+  return '<span class="mini" aria-hidden="true"><svg viewBox="0 0 54 54"><defs><clipPath id="m' + Object.keys(DESENHOS).indexOf(nome) + '"><circle cx="27" cy="27" r="23"/></clipPath></defs>' +
+    '<circle class="pele" cx="27" cy="27" r="23"/><g clip-path="url(#m' + Object.keys(DESENHOS).indexOf(nome) + ')">' + DESENHOS[nome] + '</g>' +
+    '<circle class="aro" cx="27" cy="27" r="24"/><circle class="marca" cx="27" cy="27" r="26.5"/></svg><i></i></span>';
+}
 var HORARIO = { 2:[8,19], 3:[8,19], 4:[8,19], 5:[8,19], 6:[8,19] };
 /* ======================= */
 
@@ -265,7 +296,7 @@ OPCOES.forEach(function (g) {
   var h = document.createElement("h3"); h.textContent = g.grupo; box.appendChild(h);
   g.itens.forEach(function (it) {
     var l = document.createElement("label"); l.className = "op";
-    l.innerHTML = '<input type="checkbox"><span class="bola" aria-hidden="true"></span><span><b></b></span>';
+    l.innerHTML = '<input type="checkbox">' + mini(it[0]) + '<span><b></b></span>';
     l.querySelector("b").textContent = it[0];
     if (it[1]) { var s = document.createElement("small"); s.textContent = it[1]; l.lastChild.appendChild(s); }
     l.querySelector("input").value = it[0];
