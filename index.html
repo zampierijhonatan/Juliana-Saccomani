@@ -42,14 +42,14 @@ a{color:inherit} button{font:inherit;color:inherit}
 
 /* Abertura com a lente */
 .abre{background:var(--tinta);color:#fff;overflow:hidden}
-.abre .faixa{display:grid;gap:22px;padding-block:24px 34px}
+.abre .faixa{display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:24px 34px;min-height:calc(100vh - 62px);min-height:calc(100svh - 62px)}
 .abre h1{font-size:clamp(2.3rem,1.6rem + 4.4vw,4.6rem);max-width:11em}
 .abre p{color:#C9CFDA;font-size:1.08rem;max-width:30em;margin-top:14px}
 .abre .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .abre .acoes .bt{flex:1 1 0;padding-inline:14px;white-space:nowrap}
 @media (max-height:620px) and (max-width:859px){.abre .lente{width:84px}.abre .faixa{gap:16px;padding-top:18px}}
 .abre .nota{margin-top:16px;font-size:.95rem;color:#AEB5C2} .abre .nota b{color:var(--bronze-claro);font-weight:600}
-.lente{width:118px;order:-1;justify-self:start}
+.lente{width:clamp(84px,100svh - 600px,230px);flex:none;order:-1;align-self:flex-start}
 .lente .f1{stroke:#5B3B25} .lente .f2{stroke:#8A5F3D} .lente .f3{stroke:#3A2616}
 .lente .aro{fill:none;stroke:var(--bronze-claro);stroke-width:2}
 .lente .marcas line{stroke:var(--bronze-claro);stroke-width:1.4}
@@ -130,8 +130,8 @@ footer p{max-width:48em}
 
 @media (min-width:860px){
   .topo nav{display:flex}
-  .abre .faixa{grid-template-columns:1.1fr .9fr;align-items:center;padding-block:76px 84px}
-  .lente{width:100%;order:0;justify-self:center}
+  .abre .faixa{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding-block:56px 64px}
+  .lente{width:100%;order:0;justify-self:center;align-self:center}
   .abre .acoes .bt{flex:none;padding-inline:22px}
   .abre .faixa{gap:34px}
   .mesa{grid-template-columns:1.2fr 1fr;gap:64px} .recado{position:sticky;top:96px}
