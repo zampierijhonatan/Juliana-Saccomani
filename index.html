@@ -42,15 +42,15 @@ a{color:inherit} button{font:inherit;color:inherit}
 
 /* Abertura com a lente */
 .abre{background:var(--tinta);color:#fff;overflow:hidden}
-.abre .faixa{display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:24px 34px;min-height:calc(100vh - 62px);min-height:calc(100svh - 62px)}
+.abre .faixa{display:flex;flex-direction:column;justify-content:center;gap:16px;padding-block:18px 22px;min-height:calc(100vh - 62px);min-height:calc(100svh - 62px)}
 .abre h1{font-size:clamp(2.3rem,1.6rem + 4.4vw,4.6rem);max-width:11em}
 .abre p{color:#C9CFDA;font-size:1.08rem;max-width:30em;margin-top:14px}
 .abre .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .abre .acoes .bt{flex:1 1 0;padding-inline:14px;white-space:nowrap}
 @media (max-height:620px) and (max-width:859px){.abre .lente{width:84px}.abre .faixa{gap:16px;padding-top:18px}}
 .abre .nota{margin-top:16px;font-size:.95rem;color:#AEB5C2} .abre .nota b{color:var(--bronze-claro);font-weight:600}
-.lente{width:clamp(84px,100svh - 600px,230px);flex:none;order:-1;align-self:center}
-@media (max-width:859px){.abre .faixa{text-align:center;align-items:center} .abre h1,.abre p{margin-inline:auto} .abre .acoes{justify-content:center;width:100%}}
+.lente{flex:1 1 0;min-height:96px;max-height:330px;width:auto;max-width:100%;aspect-ratio:1;order:-1;align-self:center}
+@media (max-width:859px){.abre .faixa{text-align:center;align-items:center} .abre h1{font-size:2.15rem} .abre p{font-size:1rem;margin-top:10px} .abre .acoes{margin-top:18px} .abre .nota{margin-top:12px} .abre h1,.abre p{margin-inline:auto} .abre .acoes{justify-content:center;width:100%}}
 .lente .f1{stroke:#5B3B25} .lente .f2{stroke:#8A5F3D} .lente .f3{stroke:#3A2616}
 .lente .aro{fill:none;stroke:var(--bronze-claro);stroke-width:2}
 .lente .marcas line{stroke:var(--bronze-claro);stroke-width:1.4}
@@ -146,7 +146,7 @@ footer p{max-width:48em}
 
 @media (min-width:860px){
   .topo nav{display:flex}
-  .abre .faixa{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding-block:56px 64px}
+  .abre .faixa{gap:34px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding-block:56px 64px}
   .lente{width:100%;order:0;justify-self:center;align-self:center}
   .abre .acoes .bt{flex:none;padding-inline:22px}
   .abre .faixa{gap:34px}
