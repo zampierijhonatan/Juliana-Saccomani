@@ -153,7 +153,7 @@ footer p{max-width:48em}
   .abre .faixa{gap:34px}
   .mesa{grid-template-columns:1.2fr 1fr;gap:64px} .recado{position:sticky;top:96px}
   .passos ol{grid-template-columns:repeat(3,1fr);gap:40px}
-  .ela .faixa{grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+  .ela .faixa>div{max-width:720px}
   .servicos li{grid-template-columns:1fr 1.4fr;gap:40px;align-items:baseline}
   .vozes ul{grid-template-columns:repeat(3,1fr);gap:44px}
   .visita .faixa{grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
@@ -209,7 +209,6 @@ footer p{max-width:48em}
 </div></section>
 
 <section class="ela" id="juliana"><div class="faixa">
-  <div class="foto"></div>
   <div>
     <h2>Juliana Saccomani</h2>
     <p>Cabeleireira e terapeuta capilar. Transforma cabelos com saúde e beleza, e segue estudando o assunto em cursos e congressos de tricologia.</p>
@@ -338,10 +337,6 @@ var hj = HORARIO[hoje], ag = sp.getHours() + sp.getMinutes() / 60;
 var extra = document.createElement("li");
 extra.innerHTML = "<span>Sempre com hora marcada</span><span>" + (hj && ag >= hj[0] && ag < hj[1] ? "Aberto agora" : "Fechado agora") + "</span>";
 $("horas").appendChild(extra);
-
-var lf = document.querySelector(".abre .lente").cloneNode(true);
-lf.removeAttribute("aria-label"); lf.setAttribute("aria-hidden", "true");
-document.querySelector(".foto").prepend(lf);
 
 atualizar();
 </script>
