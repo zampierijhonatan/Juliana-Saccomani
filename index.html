@@ -123,6 +123,7 @@ a{color:inherit} button{font:inherit;color:inherit}
 .horas .fechado{color:var(--cinza)} .horas .hoje{font-weight:600}
 .horas .hoje span:first-child::after{content:" (hoje)";font-weight:400;color:var(--ok)}
 .visita .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.visita .acoes .bt{flex:1 1 0;padding-inline:14px;white-space:nowrap}
 .visita iframe{width:100%;height:320px;border:0;display:block;border-radius:6px;background:var(--nevoa)}
 footer{background:var(--tinta);color:#AEB5C2;padding-block:32px;font-size:.93rem}
 footer p{max-width:48em}
@@ -140,6 +141,7 @@ footer p{max-width:48em}
   .vozes ul{grid-template-columns:repeat(3,1fr);gap:44px}
   .visita .faixa{grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
   .visita iframe{height:400px}
+  .visita .acoes .bt{flex:none;padding-inline:22px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
